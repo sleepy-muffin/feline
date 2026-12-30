@@ -1,0 +1,14 @@
+UnifrakturMaguntia
+
+File: unifraktur.ttf
+
+Copyright (c) 2009 Peter Wiegel.
+Copyright (c) 2010 j. 'mach' wust with Reserved Font Name UnifrakturMaguntia.
+Upstream: https://github.com/jmach/UnifrakturMaguntia
+
+Licensed under the SIL Open Font License, Version 1.1, as stated in the font's
+own name table. The full text is in `OFL-1.1.txt` beside this file; the upstream
+statement refers to http://scripts.sil.org/OFL
+
+The Reserved Font Name applies to modified versions: the file bundled here is
+the unmodified upstream release, so the name is used as published.

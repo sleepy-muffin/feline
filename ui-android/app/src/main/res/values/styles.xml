@@ -1,0 +1,15 @@
+<resources>
+    <!--
+        Launch theme only. The real palette is chosen in-app from AppThemes, so this is
+        matched to the default "Illuminated" canvas to avoid a flash of the wrong color.
+    -->
+    <style name="Theme.AIComposer" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:colorAccent">#7B2D26</item>
+        <item name="android:windowBackground">#F3E9D2</item>
+        <item name="android:statusBarColor">#F3E9D2</item>
+        <item name="android:navigationBarColor">#F3E9D2</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

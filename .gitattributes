@@ -1,0 +1,18 @@
+# Normalise line endings. The shell scripts and the Gradle wrapper must stay
+# LF so they run on Linux and macOS (Windows is not a build target).
+* text=auto eol=lf
+gradlew text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.bat text eol=crlf
+
+# Assets that must never be normalised.
+*.apk binary
+*.so binary
+*.png binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ttf binary
+*.otf binary

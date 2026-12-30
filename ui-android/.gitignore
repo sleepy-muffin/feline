@@ -1,0 +1,5 @@
+.kotlin/
+.gradle/
+app/build/
+.zed/
+build/

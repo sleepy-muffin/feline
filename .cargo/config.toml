@@ -1,0 +1,6 @@
+[build]
+# Every Rust artifact lands in build/target, beside the Android artifacts, so the
+# repository has one directory to ignore instead of a target/ and a
+# ui-android/app/build/ story. Cargo resolves a relative path against the
+# directory that contains .cargo (the repository root), so this is not "..".
+target-dir = "build/target"

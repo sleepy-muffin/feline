@@ -1,0 +1,20 @@
+# Code style for the Android app. Mirrors the repository's rustfmt.toml where it
+# makes sense (four-space indent, 100-column lines, LF endings) so the Rust core
+# and the Kotlin UI stay visually consistent. Android Studio and ktlint both read
+# this file.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{kt,kts}]
+max_line_length = 100
+# Keep wrapped lines close to the code instead of the 8-space continuation
+# indent Android Studio defaults to. Four matches the block indentation above,
+# so a reformat no longer pushes continued expressions far to the right.
+ij_kotlin_continuation_indent_size = 4

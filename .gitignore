@@ -1,0 +1,37 @@
+# Editor and OS leftovers
+.zed/
+.vscode/
+.DS_Store
+__pycache__/
+
+# Local state, secrets and signing material
+feline.db
+feline.json
+feline-desktop.json
+*.jks
+*.keystore
+/ui-android/local.properties
+
+# Build products
+/build/
+/target
+/tests/request_auditor/target
+/ui-android/.gradle/
+/ui-android/.kotlin/
+/ui-android/app/build/
+/ui-android/app/src/main/jniLibs/*/libfeline_ffi.so
+/vendor/**/.cargo-ok
+/vendor/**/.cargo_vcs_info.json
+/vendor/**/Cargo.toml.orig
+/vendor/**/Cargo.lock
+
+# Not published
+# Working notes, review bundles and scratch harnesses stay local.
+/docs/
+# The desktop front end is still being prepared: the crate lives here so its
+# author can build it, but it is not part of this repository yet.
+/ui-desktop/
+
+# Cargo.lock files are tracked on purpose: this is an application, and downstream
+# builders (F-Droid included) should resolve the same dependency versions. Without
+# a root workspace there is one per crate: core/Cargo.lock and ffi/Cargo.lock.

@@ -1,0 +1,13 @@
+Patrick Hand
+
+File: patrick_hand.ttf
+
+Copyright (c) 2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
+Upstream: http://www.patrickwagesreiter.at
+
+Licensed under the SIL Open Font License, Version 1.1, as stated in the font's
+own name table: "This Font Software is licensed under the SIL Open Font License,
+Version 1.1." The full text is in `OFL-1.1.txt` beside this file; the upstream
+statement refers to http://scripts.sil.org/OFL
+
+The file is redistributed inside the Android app unmodified.

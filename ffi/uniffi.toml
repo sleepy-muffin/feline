@@ -1,0 +1,4 @@
+[bindings.kotlin]
+# Use Android's own cleaner on API 34+ and JNA's fallback below that;
+# `java.lang.ref.Cleaner` does not exist on older Android releases.
+android_cleaner = true

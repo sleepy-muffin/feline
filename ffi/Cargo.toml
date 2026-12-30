@@ -1,0 +1,17 @@
+[package]
+name = "feline-ffi"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+feline-core = { path = "../core" }
+anyhow = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
+uniffi = { version = "0.33", features = ["cli"] }
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"

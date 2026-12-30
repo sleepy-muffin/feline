@@ -1,0 +1,12 @@
+# Indent with tabs, displaying each as 4 columns wide.
+hard_tabs = false
+tab_spaces = 4
+
+# Only wrap a line once it exceeds 100 columns.
+max_width = 100
+
+# Don't break things early — keep them on one line as long as they fit within
+# max_width. This is what avoids "chopping" short constructs.
+use_small_heuristics = "Max"
+
+edition = "2024"
