@@ -20,4 +20,4 @@ if [ ! -d "$DIST" ] || [ -z "$(ls "$DIST"/*.apk 2>/dev/null)" ]; then
 	exit 1
 fi
 
-exec python3 publish_android.py "$@"
+exec python3 scripts/publish_android.py "$@"
