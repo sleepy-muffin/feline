@@ -6,6 +6,7 @@
 name: CI
 
 on:
+  push:
   pull_request:
   workflow_dispatch:
 
@@ -25,7 +26,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot clone this repository: it initialises a SHA-1
+      # worktree while the server speaks SHA-256 ("mismatched algorithms").
+      - name: Clone the repository
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git config --local http.extraHeader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 --wrap=0)"
+          git fetch -q --no-tags --depth=1 origin \
+            "+$GITHUB_REF:refs/remotes/feline/head"
+          git checkout -q --force refs/remotes/feline/head
+          git config --local --unset http.extraHeader
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -62,7 +76,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      # Same SHA-256 problem as the rust job; see the comment there.
+      - name: Clone the repository
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git config --local http.extraHeader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 --wrap=0)"
+          git fetch -q --no-tags --depth=1 origin \
+            "+$GITHUB_REF:refs/remotes/feline/head"
+          git checkout -q --force refs/remotes/feline/head
+          git config --local --unset http.extraHeader
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4

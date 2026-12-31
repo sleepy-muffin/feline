@@ -33,15 +33,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      # The repository uses the SHA-256 object format. checkout's default refspec
-      # asks for the commit by object id, and GitHub answers that request with
-      # "couldn't find remote ref"; asking for a named ref works. fetch-depth 0
-      # keeps the fetch ref-based and makes every object present locally, so no
-      # by-object-id request is ever needed.
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.ref }}
-          fetch-depth: 0
+      # actions/checkout is unusable here: it initialises a SHA-1 repository, and
+      # the server speaks SHA-256 ("mismatched algorithms: client sha1; server
+      # sha256"). This clones the triggering ref by name into a SHA-256 worktree.
+      - name: Clone the repository
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git config --local http.extraHeader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 --wrap=0)"
+          git fetch -q --no-tags --depth=1 origin \
+            "+$GITHUB_REF:refs/remotes/feline/head"
+          git checkout -q --force refs/remotes/feline/head
+          git config --local --unset http.extraHeader
 
       - name: Install Rust and the Android targets
         uses: dtolnay/rust-toolchain@stable
