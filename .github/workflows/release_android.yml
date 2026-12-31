@@ -14,15 +14,16 @@
 #                         password and may be left unset
 #
 # The Android NDK build is the slow half (four ABIs), which is why the Cargo
-# target directory is cached. Publishing to R2 stays a separate, manual step:
-# this workflow only hands over the APKs and the dry-run update manifest.
+# target directory is cached. The job ends by creating a GitHub Release tagged
+# `v<VERSION>` with the APKs and the dry-run manifest as assets; publishing to
+# R2, once that mirror exists, stays a separate manual step.
 name: Release — Android APK
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   CARGO_TERM_COLOR: always
@@ -127,12 +128,35 @@ jobs:
       - name: Write the update manifest (dry run)
         run: sh scripts/publish_android.sh
 
+      # Run artifacts expire and live only in this run; a Release is the page
+      # anyone can download from, and it is what a release-key upgrade has to
+      # point at until the R2 mirror exists. `v<cargo version>` is also the tag,
+      # so re-running for an unchanged VERSION updates the assets instead of
+      # failing on an existing tag.
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(cat VERSION)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" build/android/dist/*.apk build/android/dist/update.json --clobber
+          else
+            gh release create "$tag" build/android/dist/*.apk build/android/dist/update.json \
+              --title "Feline $tag" --generate-notes
+          fi
+          gh release view "$tag" --json url,isDraft,tagName \
+            --jq '(.tagName), (.isDraft|tostring), (.url)'
+
+      # Kept for debugging a failed run, but it duplicates the release assets
+      # and counts against the account's artifact storage quota, so a quota
+      # failure here comes *after* the release already exists.
       - name: Upload the signed APKs and manifest
         uses: actions/upload-artifact@v4
         with:
           name: feline-apks
           path: build/android/dist/
           if-no-files-found: error
+          retention-days: 7
 
       - name: Forget the release key
         if: always()

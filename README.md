@@ -129,11 +129,13 @@ uninstall and *Settings → Import database* afterwards.
 #### Signing on a runner
 
 `.github/workflows/release_android.yml` builds the four ABI libraries and the signed
-APKs on a GitHub runner, by hand (`workflow_dispatch`) only, and uploads the
-APKs with the dry-run `update.json` as artifacts. It signs with the same key,
-read from repository secrets; GitHub decrypts them inside the runner, so this
-does hand the private key to the runner for the length of the job, and the job
-deletes it afterwards.
+APKs on a GitHub runner, by hand (`workflow_dispatch`) only. It ends by creating
+a GitHub Release tagged `v<VERSION>` with the APKs and the dry-run `update.json`
+as assets — that Release is the page other people download from — and also
+attaches the same files as a 7-day run artifact for debugging. It signs with the
+same key, read from repository secrets; GitHub decrypts them inside the runner,
+so this does hand the private key to the runner for the length of the job, and
+the job deletes it afterwards.
 
 | Secret | Value |
 | --- | --- |
