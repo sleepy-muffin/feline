@@ -33,7 +33,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      # The repository uses the SHA-256 object format. checkout's default refspec
+      # asks for the commit by object id, and GitHub answers that request with
+      # "couldn't find remote ref"; asking for a named ref works. fetch-depth 0
+      # keeps the fetch ref-based and makes every object present locally, so no
+      # by-object-id request is ever needed.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.ref }}
+          fetch-depth: 0
 
       - name: Install Rust and the Android targets
         uses: dtolnay/rust-toolchain@stable
