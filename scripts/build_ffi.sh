@@ -47,6 +47,8 @@ build() {
 
 	so="build/target/$target/release/libfeline_ffi.so"
 	dest="ui-android/app/src/main/jniLibs/$abi/libfeline_ffi.so"
+	# Git cannot track an empty directory, so a fresh clone has no jniLibs at all.
+	mkdir -p "$(dirname "$dest")"
 	cp "$so" "$dest"
 	"$TOOLCHAIN/llvm-strip" --strip-unneeded "$dest"
 }
