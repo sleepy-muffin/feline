@@ -128,7 +128,7 @@ uninstall and *Settings → Import database* afterwards.
 
 #### Signing on a runner
 
-`.github/workflows/release.yml` builds the four ABI libraries and the signed
+`.github/workflows/release_android.yml` builds the four ABI libraries and the signed
 APKs on a GitHub runner, by hand (`workflow_dispatch`) only, and uploads the
 APKs with the dry-run `update.json` as artifacts. It signs with the same key,
 read from repository secrets; GitHub decrypts them inside the runner, so this
@@ -165,7 +165,7 @@ cd tests/request_auditor && cargo run
 `.github/workflows/ci.yml` runs these checks on every push and pull request:
 `cargo fmt --check` for both crates, `cargo clippy` and `cargo test` for `core`,
 `cargo check` for `ffi`, and `:app:compileReleaseKotlin`. It uses no secrets and
-packages nothing. `release.yml` is the only workflow that signs, it runs only
+packages nothing. `release_android.yml` is the only workflow that signs, it runs only
 when dispatched, and it is described under *Release signing*.
 
 ## Data and privacy

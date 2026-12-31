@@ -16,7 +16,7 @@
 # The Android NDK build is the slow half (four ABIs), which is why the Cargo
 # target directory is cached. Publishing to R2 stays a separate, manual step:
 # this workflow only hands over the APKs and the dry-run update manifest.
-name: Release APK
+name: Release — Android APK
 
 on:
   workflow_dispatch:
@@ -71,13 +71,24 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up the Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install the NDK, platform 35 and build-tools 35
+      # The runner image already ships the Android SDK and its cmdline-tools, so
+      # android-actions/setup-android is not needed here. It also broke: it runs
+      # `sdkmanager tools`, and Google no longer publishes a package named `tools`
+      # ("Failed to find package 'tools'").
+      - name: Locate the Android SDK
         run: |
-          yes | sdkmanager --licenses >/dev/null
-          sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+          SDK=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          test -d "$SDK" || { echo "No Android SDK found at $SDK." >&2; exit 1; }
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+
+      - name: Accept the licences and install the packages
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -maxdepth 3 -name sdkmanager -type f | sort | tail -n1)
+          test -x "$SDKMANAGER" || SDKMANAGER=$(command -v sdkmanager || true)
+          test -x "$SDKMANAGER" || { echo "sdkmanager was not found." >&2; exit 1; }
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
